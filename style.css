@@ -285,13 +285,20 @@ a.tile:active {
   border: var(--border-w) solid var(--line);
   border-radius: 10px;
   background: var(--surface);
-  transition: background-color 0.15s, color 0.15s, transform 0.15s var(--ease);
+  box-shadow: 3px 3px 0 var(--shadow);
+  transition: background-color 0.15s, color 0.15s, transform 0.15s var(--ease), box-shadow 0.15s var(--ease);
 }
 
 .socials a:hover {
   background: var(--accent);
   color: var(--accent-ink);
-  transform: translateY(-2px);
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--shadow);
+}
+
+.socials a:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 var(--shadow);
 }
 
 .socials .icon {
@@ -303,6 +310,15 @@ a.tile:active {
   width: 34px;
   height: 34px;
   border-radius: 8px;
+  box-shadow: 2px 2px 0 var(--shadow);
+}
+
+.socials--sm a:hover {
+  box-shadow: 4px 4px 0 var(--shadow);
+}
+
+.socials--sm a:active {
+  transform: translate(2px, 2px);
 }
 
 .socials--sm .icon {
