@@ -547,6 +547,80 @@ main > .bento {
   line-height: 1.5;
 }
 
+/* ---------- Terminal ---------- */
+.tile--terminal {
+  grid-column: span 2;
+  padding: 0;
+  gap: 0;
+  background: #001b33;
+  color: #d9efff;
+}
+
+.terminal__bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-bottom: var(--border-w) solid var(--line);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.terminal__bar span {
+  width: 12px;
+  height: 12px;
+  border: var(--border-w) solid var(--accent-ink);
+  border-radius: 3px;
+  background: var(--surface);
+}
+
+.terminal__bar p {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* O texto completo (invisível durante a digitação) reserva o espaço;
+   a digitação fica por cima, então o card nunca muda de tamanho */
+.terminal__screen {
+  flex: 1;
+  display: grid;
+  padding: 16px 18px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.terminal__ghost,
+.terminal__live {
+  grid-area: 1 / 1;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.terminal__screen.is-typing .terminal__ghost {
+  visibility: hidden;
+}
+
+.terminal__prompt {
+  color: #0496ff;
+  font-weight: 700;
+}
+
+.terminal__cursor {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.1em;
+  vertical-align: text-bottom;
+  background: #0496ff;
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
 /* ---------- Barras de antes/depois ---------- */
 .tile--race {
   grid-column: span 2;

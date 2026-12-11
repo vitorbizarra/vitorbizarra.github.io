@@ -258,3 +258,46 @@ document.querySelectorAll("[data-count]").forEach((el) => {
 document.querySelectorAll("[data-race]").forEach((el) => {
   onVisible(el, () => el.classList.add("is-racing"));
 });
+
+// Terminal digitando
+const terminal = document.getElementById("terminal");
+const terminalLive = terminal.querySelector(".terminal__live");
+const terminalSteps = [
+  ["whoami", "Vitor Bizarra · Fullstack Engineer"],
+  ["cat linguagens.txt", "PHP  TypeScript  Python  Rust  C#"],
+  ["ls ~/projetos", "perai-anota  tem-pe-aqui  tiny-deck  laravel-gtag  rubiks-solver"],
+  ["echo $STATUS", "Aberto a novas oportunidades"],
+];
+const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+async function runTerminal() {
+  const cursor = document.createElement("span");
+  cursor.className = "terminal__cursor";
+  terminal.classList.add("is-typing");
+
+  terminalLive.replaceChildren(cursor);
+  for (const [command, output] of terminalSteps) {
+    const prompt = document.createElement("span");
+    prompt.className = "terminal__prompt";
+    prompt.textContent = "$ ";
+    terminalLive.insertBefore(prompt, cursor);
+    const typed = document.createTextNode("");
+    terminalLive.insertBefore(typed, cursor);
+    await wait(400);
+    for (const char of command) {
+      typed.textContent += char;
+      await wait(55 + Math.random() * 60);
+    }
+    await wait(300);
+    terminalLive.insertBefore(document.createTextNode(`\n${output}\n`), cursor);
+    await wait(700);
+  }
+
+  // Termina no prompt, com o cursor piscando, e não reescreve mais
+  const lastPrompt = document.createElement("span");
+  lastPrompt.className = "terminal__prompt";
+  lastPrompt.textContent = "$ ";
+  terminalLive.insertBefore(lastPrompt, cursor);
+}
+
+if (!reduceMotion.matches) onVisible(terminal, runTerminal, 0.3);
