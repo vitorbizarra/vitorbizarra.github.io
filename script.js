@@ -220,3 +220,36 @@ if (!sessionStorage.getItem("duckGreeted")) {
     sessionStorage.setItem("duckGreeted", "1");
   }, 1800);
 }
+
+// ---------- Animações dos cards ao aparecer na tela ----------
+function onVisible(el, callback, threshold = 0.4) {
+  const io = new IntersectionObserver(
+    (entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        io.disconnect();
+        callback();
+      }
+    },
+    { threshold }
+  );
+  io.observe(el);
+}
+
+// Números contando de 0 até o valor final
+document.querySelectorAll("[data-count]").forEach((el) => {
+  const target = Number(el.dataset.count);
+  const suffix = el.dataset.suffix || "";
+  if (reduceMotion.matches) return;
+  el.textContent = `0${suffix}`;
+  onVisible(el, () => {
+    const duration = 1200;
+    const start = performance.now();
+    function frame(now) {
+      const p = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = `${Math.round(target * eased)}${suffix}`;
+      if (p < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  });
+});
