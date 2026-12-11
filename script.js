@@ -4,7 +4,7 @@ const toggle = document.getElementById("themeToggle");
 const label = toggle.querySelector(".theme-toggle__label");
 
 function setLabel() {
-  label.textContent = root.dataset.theme === "dark" ? "escuro" : "claro";
+  label.textContent = root.dataset.theme === "dark" ? "Escuro" : "Claro";
 }
 
 toggle.addEventListener("click", () => {
@@ -35,14 +35,14 @@ copyBtn.addEventListener("click", async () => {
   const email = copyBtn.dataset.email;
   try {
     await navigator.clipboard.writeText(email);
-    copyLabel.textContent = "copiado!";
+    copyLabel.textContent = "Copiado!";
     copyIcon.setAttribute("href", "#i-check");
     duckSay("Copiado! Agora é só colar num e-mail bem bonito. 📬");
   } catch {
     window.location.href = `mailto:${email}`;
   }
   setTimeout(() => {
-    copyLabel.textContent = "copiar e-mail";
+    copyLabel.textContent = "Copiar e-mail";
     copyIcon.setAttribute("href", "#i-copy");
   }, 2000);
 });
@@ -162,7 +162,7 @@ function duckQuack() {
 
   const quack = document.createElement("span");
   quack.className = "duck__quack";
-  quack.textContent = "quack!";
+  quack.textContent = "Quack!";
   quack.setAttribute("aria-hidden", "true");
   duckBtn.parentElement.appendChild(quack);
   quack.addEventListener("animationend", () => quack.remove());
