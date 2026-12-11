@@ -547,6 +547,57 @@ main > .bento {
   line-height: 1.5;
 }
 
+/* ---------- Barras de antes/depois ---------- */
+.tile--race {
+  grid-column: span 2;
+}
+
+.race {
+  display: grid;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.race__row {
+  display: grid;
+  grid-template-columns: 6ch 1fr 6ch;
+  align-items: center;
+  gap: 10px;
+}
+
+.race__time {
+  text-align: right;
+}
+
+.race__track {
+  height: 16px;
+  border: var(--border-w) solid var(--line);
+  border-radius: 4px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.race__fill {
+  display: block;
+  height: 100%;
+  width: var(--w);
+  background: var(--accent);
+}
+
+.race__fill--old {
+  background: var(--muted);
+}
+
+.js .tile--race .race__fill {
+  width: 0;
+}
+
+.js .tile--race.is-racing .race__fill {
+  width: var(--w);
+  transition: width var(--t) linear;
+}
+
 .stack {
   display: grid;
   grid-template-columns: repeat(5, 1fr);

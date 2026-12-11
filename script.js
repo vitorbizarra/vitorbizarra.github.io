@@ -253,3 +253,8 @@ document.querySelectorAll("[data-count]").forEach((el) => {
     requestAnimationFrame(frame);
   });
 });
+
+// Barras de antes/depois "apostando corrida"
+document.querySelectorAll("[data-race]").forEach((el) => {
+  onVisible(el, () => el.classList.add("is-racing"));
+});

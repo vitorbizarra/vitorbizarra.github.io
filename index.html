@@ -16,6 +16,7 @@
       var saved = localStorage.getItem("theme");
       var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
       document.documentElement.dataset.theme = saved || (prefersDark ? "dark" : "light");
+      document.documentElement.classList.add("js");
     })();
   </script>
 </head>
@@ -129,15 +130,23 @@
         <p class="muted"><svg class="icon"><use href="#i-globe" /></svg> Português nativo · Inglês C1</p>
       </article>
 
-      <article class="tile tile--stat">
+      <article class="tile tile--stat tile--race" data-race>
         <p class="tag"><svg class="icon"><use href="#i-zap" /></svg> velocidade</p>
         <p class="big">9s<span class="to">→</span>250ms</p>
+        <div class="race" aria-hidden="true">
+          <div class="race__row"><span class="race__label">Antes</span><span class="race__track"><span class="race__fill race__fill--old" style="--w: 100%; --t: 3s"></span></span><span class="race__time">9s</span></div>
+          <div class="race__row"><span class="race__label">Depois</span><span class="race__track"><span class="race__fill" style="--w: 4%; --t: 0.25s"></span></span><span class="race__time">250ms</span></div>
+        </div>
         <p class="muted">Typesense + Scout em ~19 mil registros</p>
       </article>
 
-      <article class="tile tile--stat">
+      <article class="tile tile--stat tile--race" data-race>
         <p class="tag"><svg class="icon"><use href="#i-zap" /></svg> deploy</p>
         <p class="big">4h<span class="to">→</span>3min</p>
+        <div class="race" aria-hidden="true">
+          <div class="race__row"><span class="race__label">Antes</span><span class="race__track"><span class="race__fill race__fill--old" style="--w: 100%; --t: 4s"></span></span><span class="race__time">4h</span></div>
+          <div class="race__row"><span class="race__label">Depois</span><span class="race__track"><span class="race__fill" style="--w: 3%; --t: 0.2s"></span></span><span class="race__time">3min</span></div>
+        </div>
         <p class="muted">FTP manual trocado por Git Hooks</p>
       </article>
 
