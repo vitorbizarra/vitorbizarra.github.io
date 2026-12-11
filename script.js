@@ -17,12 +17,27 @@ setLabel();
 
 // ---------- Relógio (horário de Brasília) ----------
 const clock = document.getElementById("clock");
+const nowDoing = document.getElementById("nowDoing");
+
+// O que o Vitor provavelmente está fazendo neste horário
+function guessActivity(hour) {
+  if (hour < 6) return "Dormindo (ou debugando) 😴";
+  if (hour < 9) return "Café primeiro, código depois ☕";
+  if (hour < 12) return "Codando 💻";
+  if (hour < 14) return "Almoçando 🍽️";
+  if (hour < 18) return "Revisando PRs 🔍";
+  if (hour < 21) return "Mexendo em projeto pessoal 🛠️";
+  return "Só mais um commit 🌙";
+}
+
 function tick() {
-  clock.textContent = new Date().toLocaleTimeString("pt-BR", {
+  const time = new Date().toLocaleTimeString("pt-BR", {
     hour: "2-digit",
     minute: "2-digit",
     timeZone: "America/Sao_Paulo",
   });
+  clock.textContent = time;
+  nowDoing.textContent = guessActivity(parseInt(time, 10));
 }
 tick();
 setInterval(tick, 10_000);

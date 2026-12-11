@@ -541,6 +541,12 @@ main > .bento {
   grid-column: span 4;
 }
 
+/* ---------- Agora (relógio) ---------- */
+.now {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
 .stack {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
