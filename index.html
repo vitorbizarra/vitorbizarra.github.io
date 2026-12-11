@@ -325,13 +325,37 @@
   </main>
 
   <footer class="footer">
-    <p>© <span id="year"></span> Vitor Bizarra · Sorocaba, SP</p>
+    <div>
+      <p>© <span id="year"></span> Vitor Bizarra · Sorocaba, SP</p>
+      <p class="footer__joke">nenhum pato foi ferido durante o desenvolvimento deste site.</p>
+    </div>
     <div class="socials socials--sm">
       <a href="https://github.com/vitorbizarra" target="_blank" rel="noopener" aria-label="GitHub"><svg class="icon"><use href="#i-github" /></svg></a>
       <a href="https://linkedin.com/in/vitor-bizarra" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="icon"><use href="#i-linkedin" /></svg></a>
       <a href="mailto:vitorbizarracontato@gmail.com" aria-label="E-mail"><svg class="icon"><use href="#i-mail" /></svg></a>
     </div>
   </footer>
+
+  <!-- ============ MASCOTE: pato de borracha ============ -->
+  <div class="duck" id="duck">
+    <p class="duck__bubble" id="duckBubble" role="status" aria-live="polite"></p>
+    <button class="duck__btn" id="duckBtn" type="button" aria-label="Pato de borracha: clique para ouvir uma piada">
+      <svg class="duck__svg" viewBox="0 0 124 112" aria-hidden="true">
+        <!-- Espelhado para o pato olhar para a esquerda (para dentro da página) -->
+        <g transform="translate(124 0) scale(-1 1)">
+        <path class="duck__fill" d="M24 74 L8 50 L38 62 Z" />
+        <ellipse class="duck__fill" cx="60" cy="80" rx="46" ry="24" />
+        <path class="duck__wing" d="M36 80 Q56 64 78 80 Q58 96 36 80 Z" />
+        <circle class="duck__fill" cx="78" cy="42" r="24" />
+        <path class="duck__beak" d="M98 40 Q118 37 116 48 Q108 57 96 52 Z" />
+        <g class="duck__eye">
+          <circle class="duck__eye-white" cx="84" cy="36" r="7.5" />
+          <circle class="duck__pupil" id="duckPupil" cx="84" cy="36" r="3.5" />
+        </g>
+        </g>
+      </svg>
+    </button>
+  </div>
 
   <script src="script.js"></script>
 </body>

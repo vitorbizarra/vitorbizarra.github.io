@@ -11,6 +11,7 @@ toggle.addEventListener("click", () => {
   root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
   localStorage.setItem("theme", root.dataset.theme);
   setLabel();
+  duckSay(root.dataset.theme === "dark" ? "Apagaram a luz! 🌙 Tudo bem, pato enxerga no escuro. Acho." : "Ai, meus olhos! ☀️");
 });
 setLabel();
 
@@ -36,6 +37,7 @@ copyBtn.addEventListener("click", async () => {
     await navigator.clipboard.writeText(email);
     copyLabel.textContent = "copiado!";
     copyIcon.setAttribute("href", "#i-check");
+    duckSay("Copiado! Agora é só colar num e-mail bem bonito. 📬");
   } catch {
     window.location.href = `mailto:${email}`;
   }
@@ -121,3 +123,85 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
   });
 });
 
+
+// ---------- Mascote: pato de borracha ----------
+const duckBtn = document.getElementById("duckBtn");
+const duckBubble = document.getElementById("duckBubble");
+const duckPupil = document.getElementById("duckPupil");
+const duckSvg = duckBtn.querySelector("svg");
+
+const duckJokes = [
+  "Quack! Me explica o bug que eu escuto. Funciona, juro.",
+  "Funciona na minha máquina. E eu nem tenho máquina.",
+  "Não é bug, é feature não documentada.",
+  "Sexta-feira às 18h? Deploy? Quack, não.",
+  "Já tentou desligar e ligar de novo?",
+  "Rodei o PHPStan em mim: nível 7 de fofura.",
+  "O Vitor migrou 50 sites pro PHP 8.3. Eu fiquei na torcida.",
+  "Busca de 9s pra 250ms. Eu ainda demoro 3s pra decidir se nado.",
+  "git commit -m \"quack\"",
+  "Meu Lighthouse é 100 em acessibilidade. Sou só um pato, mas sou inclusivo.",
+  "Contrata ele. Eu vou junto, sem custo adicional.",
+  "Já resolvi 100% dos bugs do Vitor só ouvindo. Ele só digitou.",
+  "Pode clicar mais. Eu não tenho rate limit.",
+];
+let duckJokeIndex = Math.floor(Math.random() * duckJokes.length);
+let duckTimer = null;
+
+function duckSay(text, duration = 4500) {
+  duckBubble.textContent = text;
+  duckBubble.classList.add("is-visible");
+  clearTimeout(duckTimer);
+  duckTimer = setTimeout(() => duckBubble.classList.remove("is-visible"), duration);
+}
+
+function duckQuack() {
+  duckBtn.classList.remove("is-quacking");
+  void duckBtn.offsetWidth; // reinicia a animação
+  duckBtn.classList.add("is-quacking");
+
+  const quack = document.createElement("span");
+  quack.className = "duck__quack";
+  quack.textContent = "quack!";
+  quack.setAttribute("aria-hidden", "true");
+  duckBtn.parentElement.appendChild(quack);
+  quack.addEventListener("animationend", () => quack.remove());
+  // Sem animação (reduzir movimento), remove depois de um tempo
+  setTimeout(() => quack.remove(), 1000);
+}
+
+duckBtn.addEventListener("click", () => {
+  duckQuack();
+  duckJokeIndex = (duckJokeIndex + 1) % duckJokes.length;
+  duckSay(duckJokes[duckJokeIndex]);
+});
+
+duckBtn.addEventListener("animationend", (e) => {
+  if (e.animationName === "duck-squash") duckBtn.classList.remove("is-quacking");
+});
+
+// Os olhos seguem o cursor
+window.addEventListener(
+  "pointermove",
+  (e) => {
+    const rect = duckSvg.getBoundingClientRect();
+    // O desenho está espelhado: o olho fica em 124 - 84 = 40 no eixo X
+    const eyeX = rect.left + (40 / 124) * rect.width;
+    const eyeY = rect.top + (36 / 112) * rect.height;
+    const dx = e.clientX - eyeX;
+    const dy = e.clientY - eyeY;
+    const dist = Math.hypot(dx, dy) || 1;
+    const move = Math.min(3, dist / 40);
+    // X invertido por causa do espelhamento
+    duckPupil.style.transform = `translate(${(-dx / dist) * move}px, ${(dy / dist) * move}px)`;
+  },
+  { passive: true }
+);
+
+// Cumprimenta na primeira visita da sessão
+if (!sessionStorage.getItem("duckGreeted")) {
+  setTimeout(() => {
+    duckSay("Oi! Sou o pato de borracha oficial do Vitor. Me clica. 🦆", 6000);
+    sessionStorage.setItem("duckGreeted", "1");
+  }, 1800);
+}
